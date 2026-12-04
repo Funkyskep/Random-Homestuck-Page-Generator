@@ -14,12 +14,6 @@ let epRoute = document.getElementById('epilogueroute');
 //         iframe.src ="./img/iframe_error.png";
 //     })};
 
-///need to add an extra radio to choose from when epilogues are seleted, so the user can choose between meat and candy routes
-
-
-///i also want it to automatically check if user had selected epilogues, then immediantly apply the routes
-
-
 /*LIST OF SERIES*/
 const SERIES = {
     "Homestuck": {
@@ -27,21 +21,18 @@ const SERIES = {
         end: 10030,
         url: "https://homestuck.com/"
     },
-    //probably cant do this since this splits off with words rather than numbers
-    //need to add subsections for meat and candy routes
-    "Epilogues":
-    //MEAT//
-    [ {
+    "Epilogues": {
+        candy: {
             start: 1,
             end: 41,
-            url: "www.homestuck.com/epilogues/candy/"
+            url: "https://homestuck.com/epilogues/candy/"
         },
-    //CANDY//
-        {
+        meat: {
             start: 1,
             end: 44,
-            url: "www.homestuck.com/epilogues/meat/"
-        }],
+            url: "https://homestuck.com/epilogues/meat/"
+        }
+    },
     "Beyond Canon": {
             start: 1,
             end: 1187,
@@ -49,6 +40,12 @@ const SERIES = {
     }
 }
 
+function updateRouteVisibility() {
+    epRoute.hidden = select.value !== "Epilogues";
+}
+
+select.addEventListener('change', updateRouteVisibility);
+updateRouteVisibility();
 
 
 /*RANDOM PAGE GENERATOR*/
@@ -63,34 +60,26 @@ function getRandomPage(min, max) {
 randbutton.addEventListener('click', goToRandomPage = () => {
     const choice = select.value;
     console.log("selected series: " + choice);
-    const series = SERIES[choice];
-    
-    console.log(SERIES[choice]);
+    let series = SERIES[choice];
+
+    if (choice === "Epilogues") {
+        const selectedRoute = epRoute.querySelector('input[name="epilogueroute"]:checked');
+        if (!selectedRoute) {
+            epRoute.querySelector('input[name="epilogueroute"]').reportValidity();
+            return;
+        }
+        series = SERIES.Epilogues[selectedRoute.value];
+    }
+
     if (!series) {
         console.error("Invalid series choice: " + choice);
         return;
     }
-    
+
     let page = getRandomPage(series.start, series.end);
-    
-    //adding the 00 in front if it is homestuck
-    if (choice === "Homestuck"){
+    if (choice === "Homestuck") {
         page = `00${page}`;
         console.log(page);
-    }
-    /* 
-    needs to check id epilogues was selected, display radio buttons, checks which route 
-    was selected, then applies start and end values to the generator and applies it to the correct url
-    */
-     else if (choice === "Epilogues") {
-        epRoute.style.display = "block";
-        epRoute.addEventListener('change', () => {
-            if (epRoute.value === "candy") {
-                SERIES.Epilogues[0];
-            }else if(epRoute.value === "meat"){
-                SERIES.Epilogues[1];
-    
-        }})
     }
 
     const url = `${series.url}${page}`;

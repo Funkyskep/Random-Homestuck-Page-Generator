@@ -24,6 +24,10 @@ button{
     margin-top: 15px; 
 }
 
+form{
+    margin-top: 15px;
+}
+
 main{
     display: none;
 }
