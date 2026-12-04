@@ -1,0 +1,44 @@
+h1{
+    text-align: center;
+}
+
+body{
+    /* background-color: linear-gradient(to top, #353333, #656262); */
+    background-color: silver;
+    text-align: center;
+}
+
+iframe{
+    /* flex:1 1 auto; */
+    display:flex;
+    margin: auto;
+    border: solid rgba(255, 0, 0, 0.557) 3px;
+    flex-wrap: wrap;
+    /* max-width: 50%; */
+    width: 60%;
+    height: 75vh;
+}
+
+button{
+    /* display:flex;*/
+    margin-top: 15px; 
+}
+
+main{
+    display: none;
+}
+
+/* select{
+    /* display:flex;
+    margin: auto; */
+
+
+ul{
+    text-align: center; 
+    text-decoration: none;
+}
+
+li{
+    list-style: none;
+    margin-bottom: 2%;
+}

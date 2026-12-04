@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Homestuck Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Random Homestuck Page</h1>
+    <div style="background-color: red; border-width: 2px; border-style: solid;">
+        <h3>EPILOGUES TO BE ADDED SOON!</h3>
+    </div>
+    <p>Have you ever just wanted to read a random page for no reason? Maybe just get a random page of the day?</p>
+    <p>Well this is the right place!</p>
+
+    <!-- Iframe to display page within page -->
+    <iframe  id="comicFrame" title=" Comic Page Viewer">INCOMING PAGE!!!</iframe>
+    
+    <!-- this one will show the page name it pulled from, which stays hidden until needed -->
+    <main class="seriesinfo">
+        <h3 id="seriesName">Series</h3>
+        <p id="seriesPage">Page number</p>
+        <p id="seriesLink">linkplace</p>
+    </main>
+
+
+    <!-- dropdown to choose and button -->
+    <select id="select">
+        <option value="Homestuck">Homestuck</option>
+        <option value="Epilogues">Epilogues</option>
+        <option value="Beyond Canon">Beyond Canon</option>
+    </select>
+
+    <!-- Radio selection for Epilogues -->
+     <form id="epilogueroute" style="display:none;">
+         <label for="candy">Candy Route</label>
+        <input type="radio" id="candy" name="epilogueroute" value="candy">
+        <label for="meat">Meat Route</label>
+        <input type="radio" id="meat" name="epilogueroute" value="meat">
+     </form>
+
+    
+    <button type="button" id="randomButton">Give me a random page!</button>
+        
+
+    <!-- description of each section -->
+    <ul>
+        <li><strong>Homestuck:</strong>
+            <p>A story about a boy and his friends playing a game together...until it all goes wrong!</p>
+            <a href="https://homestuck.com/001901" target="_blank">Check out Homestuck!</a>
+        </li>
+        <li><strong>Homestuck Epilogues:</strong>
+            <p>A continuation of the Homestuck story after the main narrative ends. Not canonical.</p>
+            <a href="https://homestuck.com/epilogues/viewlog" target="_blank">Check out the Epilogues!</a></li>
+        <li><strong>Homestuck Beyond Canon:</strong>
+            <p>A continuation of the Homestuck Epilogues and both of its seperate branching plotlines.</p>
+            <a href="https://beyondcanon.com/story/1" target="_blank">Check out Beyond Canon!</a>
+        </li>
+    </ul>
+    
+</body>
+<script src="script.js"></script>
+</html>
