@@ -59,9 +59,17 @@ function getRandomPage(min, max) {
 
 randbutton.addEventListener('click', goToRandomPage = () => {
     const choice = select.value;
-    console.log("selected series: " + choice);
     let series = SERIES[choice];
-    
+    let page = getRandomPage(series.start, series.end);
+    console.log("selected series: " + choice);
+
+    //error failsafe if the series is not found
+    if (!series) {
+        console.error("Invalid series choice: " + choice);
+        return;
+    }
+
+    //epilogue route selection
     if (choice === "Epilogues") {
         const selectedRoute = epRoute.querySelector('input[name="epilogueroute"]:checked');
         if (!selectedRoute) {
@@ -71,25 +79,22 @@ randbutton.addEventListener('click', goToRandomPage = () => {
         series = SERIES.Epilogues[selectedRoute.value];
     }
     
-    if (!series) {
-        console.error("Invalid series choice: " + choice);
-        return;
-    }
-    
-    let page = getRandomPage(series.start, series.end);
+    //homestuck page number format
     if (choice === "Homestuck") {
         page = `00${page}`;
         console.log(page);
     }
-    
+
+    //sets up link to the page
     const url = `${series.url}${page}`;
+
     //displays  series page, link, and name
     seriesinfo.style.display = "block";
     seriesName.innerHTML = `<strong>Series: </strong>${choice}`;
     seriesPage.innerHTML = `<strong>Page number: </strong>${page}`;
     seriesLink.innerHTML = `${url}`;
 
-    //just in case it wants to be a bitch and not open on iframe
+    //Opens up the iframe
     if(iframe){
         iframe.src = url;
     }else if(!iframe){
