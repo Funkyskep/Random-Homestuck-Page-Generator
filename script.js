@@ -35,7 +35,7 @@ const SERIES = {
     },
     "Beyond Canon": {
             start: 1,
-            end: 1187,
+            end: 1220,
             url: "https://beyondcanon.com/story/"
     }
 }
